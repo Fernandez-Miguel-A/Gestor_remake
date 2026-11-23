@@ -176,12 +176,22 @@ class GUI(QWidget):
     def TableWidget(self):
         return self.ui.tableWidget
 
+    def selectItem(self, ID: int) -> None:
+        for row in range(self.rowCountTW()):
+            id = self.Id_fromRow(row)
+            if id:
+                if ID == id: ## Comparacion entre str.
+                    self.selectRowTW(row)   ## En esta funcion vuelve a consultar el 'ID'
+                    return
+
     def selectRowTW(self, row) -> None:
         print("selectRowTW", row)
         if self.ui.View_Table.checkState() == Qt.Checked:
             s_ID = self.Id_fromRow(row)
+            self.ui.graphicsView.setFocus()
             self.ui.graphicsView.select_one_GItem(int(s_ID))
         else:
+            self.ui.tableWidget.setFocus()
             self.ui.tableWidget.selectRow(row)
 
     def selectAllItems(self) -> None:

@@ -48,16 +48,15 @@ class _Buscar(QDialog):
                         "No se conecto la Tabla origen, ver 'setTableParent(twView)'", 
                         QMessageBox.StandardButton.Ok, QMessageBox.StandardButton.Ok)
             return
-        clickeditem = self.findId_fromRow(row)
-        # item.setText(datos[j])
-        # self.ui.tableWidget.setItem(row, col, item)
-        for i in range(self.twparent.rowCountTW()):
-            id = self.twparent.Id_fromRow(i)
-            print("\n\n clickedTW", id, clickeditem)
-            if id:
-                if clickeditem == id:
-                    self.twparent.selectRowTW(i)#TableWidget()
-                    return
+        id_clickeditem = self.findId_fromRow(row)
+        self.twparent.selectItem(id_clickeditem)
+        ##for i in range(self.twparent.rowCountTW()):
+        ##    id = self.twparent.Id_fromRow(i)
+        ##    print("\n\n clickedTW", id, id_clickeditem)
+        ##    if id:
+        ##        if id_clickeditem == id: ## Comparacion entre str.
+        ##            self.twparent.selectRowTW(i)#TableWidget()
+        ##            return
 
 
     def setTableParent(self, gp):
