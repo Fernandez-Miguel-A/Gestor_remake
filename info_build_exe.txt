@@ -1,6 +1,8 @@
+## comandos para crear las librerias y luego el ejecutable :
+
 1° Construir librerias y archivos importados:
-## comandos para crear las librerias y luego el ejecutable
 ## cmd-libs: py -3.13 setup.py build_ext build
+* En setup debo incluir explicitamente a todas las importaciones.
 
 2°Construir el script principal como "*.exe":
 ## cmd-app1: auto-py-to-exe # cargar "librerias_pyd.json"
