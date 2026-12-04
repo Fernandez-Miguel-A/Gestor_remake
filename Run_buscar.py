@@ -46,7 +46,7 @@ class _Buscar(QDialog):
         if not self.twparent:
             msgBox = QMessageBox.information(self, "_Buscar:", 
                         "No se conecto la Tabla origen, ver 'setTableParent(twView)'", 
-                        QMessageBox.StandardButton.Ok, QMessageBox.StandardButton.Ok)
+                        QMessageBox.StandardButton.Ok, QMessageBox.StandardButton.Cancel)
             return
         id_clickeditem = self.findId_fromRow(row)
         self.twparent.selectItem(id_clickeditem)
