@@ -7,5 +7,8 @@
 # cargar: Abajo de la aplicacion, en "Configuracion" ->
                        "Importar JSON" -> "Convertir .py a .exe"
 
+* Verifica que el "archivo selecionado" sea el SCRIPT de punto de extrada:
+   -sea "main.py" ó "main_window.py" ó "app.py", etc.
+
 ## cmd-app2: "librerias_pyd.bat"
 
