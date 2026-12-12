@@ -205,6 +205,7 @@ class GView(QGraphicsView):
 
     def clearGView(self) -> None:
         self._scene.removeItem(self._rect)
+        self._selectedItems.clear()
         self._scene.clear()
         self.image_items.clear()
         self.image_labels.clear()
