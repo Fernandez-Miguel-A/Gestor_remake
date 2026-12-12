@@ -339,8 +339,8 @@ class GUI(QWidget):
 
             datos = w.get_data()
             datos[0] = None #### self.getNew_ID()
-            self.insertar_data(datos) ### Atencion, insertar_data() modifica a 'datos[0]'
-            self.MakeReservClie(datos)
+            if self.insertar_data(datos): ### Atencion, insertar_data() modifica a 'datos[0]'
+                self.MakeReservClie(datos)
 
     def modif_AllView(self) -> None:
         print("\n\n modif_AllView")
@@ -436,8 +436,10 @@ class GUI(QWidget):
         if q.prepare(sql):
             for i in range(1, self.Reserv_CountData()):
                 q.addBindValue(datos[i])
-            q.exec()
+            if not q.exec():
+                return False
         datos[0] = q.lastInsertId()
+        return True
 
     def actualizar_data(self, datos):
         self.ui.lineEdit_txt.setText(str(datos)+str(11))
@@ -517,9 +519,9 @@ class GUI(QWidget):
 ### OPT2
 
     def Insertar(self):
-        datos = (self.getNew_ID2(), self.ui.codigo_txt.text(), self.ui.nombre_txt.text(), self.ui.modelo_txt.text())
-        self.NewRow_Table_Widget2(datos)
+        datos = [self.getNew_ID2(), self.ui.codigo_txt.text(), self.ui.nombre_txt.text(), self.ui.modelo_txt.text()]
         datos[0] = self.insertar_producto(*datos[1:])
+        self.NewRow_Table_Widget2(datos)
 
 
     def Modifi_rsv(self, row, col):
