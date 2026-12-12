@@ -201,6 +201,9 @@ class GView(QGraphicsView):
             #print("\n\nGItem:", item, item.getGID(), r)
             if isinstance(item, GItem) and item.getGID() == r:
                 item.set_model(datos)
+                fila = self.find_Image_fromCode(datos[2])
+                if fila:
+                    self.update_image(datos[0], fila[0])  # imagen
                 return
 
     def clearGView(self) -> None:
