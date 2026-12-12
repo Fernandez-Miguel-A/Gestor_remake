@@ -112,7 +112,8 @@ class Reserv(QDialog):
             self.ui.name_txt.setText(self.arg[1])
             self.ui.reg_date.setStyleSheet("color: rgb(255, 71, 71);")
             self.ui.Ico_l.setStyleSheet("background-color: rgb(255, 123, 242);")
-            self.ui.name_txt.setEnabled(True)
+
+            self.ui.name_txt.setEnabled(self.arg2_tipe != self.DEL)
             return
         ##q = QSqlQuery()
         ##sql = "SELECT path, fecha FROM Reserv_data WHERE Cod_clie = '%s' "%(cod_clie)### self.ui.cod_Clie_cmb.currentIndex()

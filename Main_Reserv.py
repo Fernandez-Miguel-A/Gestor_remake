@@ -170,7 +170,7 @@ class GUI(QWidget):
 
         self.ui.lineEdit_txt.setText("ID: "+str(self.ID))
 
-    def getNew_ID(self):
+    def getNew_ID(self) -> int:
         self.ID = self.ID+1
         return self.ID
 
@@ -338,9 +338,9 @@ class GUI(QWidget):
             print("Nuevo Elemento en la Database")
 
             datos = w.get_data()
-            datos[0] = self.getNew_ID()
+            datos[0] = None #### self.getNew_ID()
+            self.insertar_data(datos) ### Atencion, insertar_data() modifica a 'datos[0]'
             self.MakeReservClie(datos)
-            self.insertar_data(datos)
 
     def modif_AllView(self) -> None:
         print("\n\n modif_AllView")
@@ -370,7 +370,7 @@ class GUI(QWidget):
             datos = w.get_data()
             if datos[0] == "" or datos[0] == None:
                 print("Insertar Database")
-                datos[0] = self.getNew_ID()
+                datos[0] = None #### self.getNew_ID()
                 self.insertar_data(datos)### fase de prueba. TwItem == None.
             else:
                 print("Modif Database")
@@ -437,6 +437,7 @@ class GUI(QWidget):
             for i in range(1, self.Reserv_CountData()):
                 q.addBindValue(datos[i])
             q.exec()
+        datos[0] = q.lastInsertId()
 
     def actualizar_data(self, datos):
         self.ui.lineEdit_txt.setText(str(datos)+str(11))
@@ -492,7 +493,7 @@ class GUI(QWidget):
 
         self.ui.lineEdit_txt.setText("ID2: "+str(self.ID2))
 
-    def getNew_ID2(self):
+    def getNew_ID2(self) -> int:
         self.ID2 = self.ID2+1
         return self.ID2
 
@@ -518,7 +519,7 @@ class GUI(QWidget):
     def Insertar(self):
         datos = (self.getNew_ID2(), self.ui.codigo_txt.text(), self.ui.nombre_txt.text(), self.ui.modelo_txt.text())
         self.NewRow_Table_Widget2(datos)
-        self.insertar_producto(*datos[1:])
+        datos[0] = self.insertar_producto(*datos[1:])
 
 
     def Modifi_rsv(self, row, col):
@@ -571,6 +572,7 @@ class GUI(QWidget):
             q.addBindValue(modelo)
             if q.exec():
                 print("Campo agregado satisfactoriamente!")
+        return q.lastInsertId()
 
 
     def Update_data(self, codigo, modelo,  nombre_producto, id):
