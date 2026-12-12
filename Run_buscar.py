@@ -76,7 +76,7 @@ class _Buscar(QDialog):
         sql2 = "select id, {} FROM Reserv_Clientes".format(self.ui.tipodecelda_cmb.currentText())
         
         print("sql", sql2)
-        query.exec_(sql2)
+        query.exec(sql2)
         # while q.next():
         #     datos = [q.value(i) for i in range(self.column_CountTW())]
         #     self.NewRow_Table_Widget(datos)
@@ -99,7 +99,7 @@ class _Buscar(QDialog):
             if find:
                 q = QSqlQuery()
                 sql = "select * FROM Reserv_Clientes WHERE id = {}".format(id)
-                q.exec_(sql)
+                q.exec(sql)
                 while q.next():
                     datos = [q.value(i) for i in range(self.column_CountTW())]
                     self.NewRow_Table_Widget(datos)
@@ -140,4 +140,4 @@ if __name__ == "__main__":
 
     w = _Buscar()
     w.show()
-    sys.exit(app.exec_())
+    sys.exit(app.exec())

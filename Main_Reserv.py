@@ -411,11 +411,11 @@ class GUI(QWidget):
 
 
     def Eliminar_ReservGW(self):
-        TwItems = self.ui.graphicsView.selectedGItems()
-        if not TwItems:
+        GVItems = self.ui.graphicsView.selectedGItems()
+        if not GVItems:
             print("Eliminar_ReservGW Not SelectedItems!")
             return
-        item = TwItems.pop()
+        item = GVItems.pop()
         idx = item.getGID()
         row = self.getRowfromID(idx)
         datos = item.model()##row
