@@ -27,6 +27,7 @@ class GItem(QGraphicsPixmapItem):
         self.m = data
         self.set_text(data)
         self.setGID(data[0])
+        #### self.set_image_pixmap() # Falta incorporar cambio de imagen al cambiar los datos.
         print("\n\n\n set_model::", data[0], self.getGID(), self.getGID() == data[0])
 
     def model(self):
