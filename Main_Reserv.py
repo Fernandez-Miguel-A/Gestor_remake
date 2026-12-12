@@ -164,13 +164,14 @@ class GUI(QWidget):
 
         if q.next():
             self.ID = q.value(0)
+            print("Obtener_ID:", self.ID, type(self.ID))
         else:
             self.ID = 0
 
         self.ui.lineEdit_txt.setText("ID: "+str(self.ID))
 
     def getNew_ID(self):
-        self.ID = str(int(self.ID)+1)
+        self.ID = self.ID+1
         return self.ID
 
     def TableWidget(self):
@@ -180,16 +181,16 @@ class GUI(QWidget):
         for row in range(self.rowCountTW()):
             id = self.Id_fromRow(row)
             if id:
-                if ID == id: ## Comparacion entre str.
+                if ID == id: ## Comparacion entre int.
                     self.selectRowTW(row)   ## En esta funcion vuelve a consultar el 'ID'
                     return
 
     def selectRowTW(self, row) -> None:
         print("selectRowTW", row)
         if self.ui.View_Table.checkState() == Qt.Checked:
-            s_ID = self.Id_fromRow(row)
+            i_ID = self.Id_fromRow(row)
             self.ui.graphicsView.setFocus()
-            self.ui.graphicsView.select_one_GItem(int(s_ID))
+            self.ui.graphicsView.select_one_GItem(i_ID)
         else:
             self.ui.tableWidget.setFocus()
             self.ui.tableWidget.selectRow(row)
@@ -198,8 +199,8 @@ class GUI(QWidget):
         self.ui.tableWidget.selectAll()
         self.ui.graphicsView.selectAllGItems()
 
-    def Id_fromRow(self, i: int) -> str:
-        return self.ui.tableWidget.item(i, 0).text()
+    def Id_fromRow(self, i: int) -> int:
+        return int(self.ui.tableWidget.item(i, 0).text())
 
 
     def columnCountTW(self):
@@ -481,13 +482,14 @@ class GUI(QWidget):
 
         if q.next():
             self.ID2 = q.value(0)
+            print("Obtener_ID:", self.ID, type(self.ID))
         else:
             self.ID2 = 0
 
         self.ui.lineEdit_txt.setText("ID2: "+str(self.ID2))
 
     def getNew_ID2(self):
-        self.ID2 = str(int(self.ID2)+1)
+        self.ID2 = self.ID2+1
         return self.ID2
 
 ## OPT2

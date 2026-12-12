@@ -63,8 +63,8 @@ class _Buscar(QDialog):
         self.twparent = gp
 
 
-    def findId_fromRow(self, row:int) -> str:
-        return self.ui.tableWidget.item(row, 0).text()
+    def findId_fromRow(self, row:int) -> int:
+        return int(self.ui.tableWidget.item(row, 0).text())
 
 
     def buscar(self):
