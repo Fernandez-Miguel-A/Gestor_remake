@@ -89,7 +89,8 @@ class _Buscar(QDialog):
             id = query.value(0)
             campo_var = str(query.value(1))
             ##find = re.findall("(.*"+self.ui.buscar_txt.text()+".*)", campo_var)
-            reg_exp = re.compile("(.*"+self.ui.buscar_txt.text().upper().strip()+".*)", re.IGNORECASE)
+            txt = self.ui.buscar_txt.text().upper().strip()
+            reg_exp = re.compile("(.*"+re.escape(txt)+".*)", re.IGNORECASE)
             find = reg_exp.findall(campo_var)
             print("\n\nCeldas", i)
             i += 1
