@@ -551,7 +551,7 @@ class GUI(QWidget):
 
 
     def Erase_Base(self):
-        if self.row_tmp:
+        if self.row_tmp is not None:
             item = self.ui.tableWidget_2.item(self.row_tmp, 0)#ID
             sql = "DELETE FROM productos WHERE id = {}".format(item.text())
             q = QSqlQuery()
@@ -621,7 +621,6 @@ def prepareDataBase():
         if q.prepare("create table if not exists  Reserv_Clientes (id integer primary key autoincrement not null, NOMBRE text not null, Cod_clie integer, fecha text not null, Trabajos text not null, precio text not null , Observaciones text not null )"):
             if q.exec():
                 print("TABLA  <Reserv_Clientes>  creada satisfactoriamente!")
-        db_create()
 
         q = QSqlQuery()
         if q.prepare("create table if not exists  Reserv_data (id integer primary key autoincrement not null, Cod_clie integer, fecha text not null, path text not null )"):
@@ -632,7 +631,8 @@ def prepareDataBase():
         if q.prepare("create table if not exists  productos (id integer primary key autoincrement not null, CODIGO text not null, NOMBRE text not null, MODELO text not null )"):
             if q.exec():
                 print("TABLA  <productos>  creada satisfactoriamente!")
-
+        
+        db_create()
         Registro_db_create()
 
 def db_create():
