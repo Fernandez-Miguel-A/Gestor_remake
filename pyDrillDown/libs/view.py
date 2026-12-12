@@ -228,6 +228,7 @@ class GView(QGraphicsView):
                 if label is not None:
                     self._scene.removeItem(label)
                 self._scene.removeItem(item)
+                self._selectedItems.discard(item)
                 self._count_GItems -= 1
                 break  
 
