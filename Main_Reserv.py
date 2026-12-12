@@ -275,6 +275,10 @@ class GUI(QWidget):
         self.ui.graphicsView.removeGItem(datos)
 
     def ClearAllViews(self):
+        msj = QMessageBox.critical(self, "Borrado de Todos los elementos", "¿Realmente desea eliminar TODOS los elementos?",
+                    QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel, QMessageBox.StandardButton.Cancel)
+        if msj == QMessageBox.StandardButton.Cancel.value:
+            return
         self.ui.tableWidget.clearContents()
         self.ui.tableWidget.setRowCount(0)
         self.ui.graphicsView.clearGView()
