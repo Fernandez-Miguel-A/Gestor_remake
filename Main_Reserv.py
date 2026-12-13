@@ -338,7 +338,7 @@ class GUI(QWidget):
             print("Nuevo Elemento en la Database")
 
             datos = w.get_data()
-            datos[0] = None #### self.getNew_ID()
+            datos[0] = self.getNew_ID()
             if self.insertar_data(datos): ### Atencion, insertar_data() modifica a 'datos[0]'
                 self.MakeReservClie(datos)
 
@@ -370,7 +370,7 @@ class GUI(QWidget):
             datos = w.get_data()
             if datos[0] == "" or datos[0] == None:
                 print("Insertar Database")
-                datos[0] = None #### self.getNew_ID()
+                datos[0] = self.getNew_ID()
                 self.insertar_data(datos)### fase de prueba. TwItem == None.
             else:
                 print("Modif Database")
@@ -430,15 +430,15 @@ class GUI(QWidget):
 
 
     def insertar_data(self, datos):
-        sql = """INSERT INTO Reserv_Clientes (  NOMBRE, Cod_clie, fecha, Trabajos, precio , Observaciones)
-            VALUES(?, ?, ?, ?, ?, ?)"""
+        sql = """INSERT INTO Reserv_Clientes ( id, NOMBRE, Cod_clie, fecha, Trabajos, precio , Observaciones)
+            VALUES(?, ?, ?, ?, ?, ?, ?)"""
         q = QSqlQuery()
         if q.prepare(sql):
-            for i in range(1, self.Reserv_CountData()):
+            for i in range(0, self.Reserv_CountData()):
                 q.addBindValue(datos[i])
             if not q.exec():
                 return False
-        datos[0] = q.lastInsertId()
+        ##### datos[0] = q.lastInsertId()
         return True
 
     def actualizar_data(self, datos):
