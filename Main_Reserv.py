@@ -489,7 +489,7 @@ class GUI(QWidget):
 
         if q.next():
             self.ID2 = q.value(0)
-            print("Obtener_ID:", self.ID, type(self.ID))
+            print("Obtener_ID2:", self.ID2, type(self.ID2))
         else:
             self.ID2 = 0
 
