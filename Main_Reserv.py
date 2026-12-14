@@ -430,7 +430,7 @@ class GUI(QWidget):
 
 
     def insertar_data(self, datos):
-        sql = """INSERT INTO Reserv_Clientes ( id, NOMBRE, Cod_clie, fecha, Trabajos, precio , Observaciones)
+        sql = """INSERT INTO Reserv_Clientes ( id, Nombre, Cod_clie, fecha, Trabajos, precio , Observaciones)
             VALUES(?, ?, ?, ?, ?, ?, ?)"""
         q = QSqlQuery()
         if q.prepare(sql):
@@ -445,7 +445,7 @@ class GUI(QWidget):
         self.ui.lineEdit_txt.setText(str(datos)+str(11))
         q = QSqlQuery()
         sql = """UPDATE Reserv_Clientes
-            SET NOMBRE = ?, Cod_clie = ?, fecha = ?, Trabajos = ?,
+            SET Nombre = ?, Cod_clie = ?, fecha = ?, Trabajos = ?,
                 precio = ?, Observaciones = ?
             WHERE id = ?"""
         if not q.prepare(sql):
@@ -564,7 +564,7 @@ class GUI(QWidget):
 
 
     def insertar_producto(self, codigo, nombre, modelo):
-        sql = """INSERT INTO productos (CODIGO, NOMBRE, MODELO)
+        sql = """INSERT INTO productos (CODIGO, Nombre, MODELO)
             VALUES(?, ?, ?)"""
 
         q = QSqlQuery()
@@ -581,7 +581,7 @@ class GUI(QWidget):
         global db
         q = QSqlQuery()
         sql = """UPDATE productos
-            SET CODIGO = ?, MODELO = ?, NOMBRE = ?
+            SET CODIGO = ?, MODELO = ?, Nombre = ?
             WHERE id = ?"""
         if not q.prepare(sql):
             self.ui.lineEdit_txt.setText(
@@ -622,7 +622,7 @@ def prepareDataBase():
         q.exec("INSERT into Clientes VALUES(4, 'Esteban', '9/11/2026')")
 
         q = QSqlQuery()
-        if q.prepare("create table if not exists  Reserv_Clientes (id integer primary key autoincrement not null, NOMBRE text not null, Cod_clie integer, fecha text not null, Trabajos text not null, precio text not null , Observaciones text not null )"):
+        if q.prepare("create table if not exists  Reserv_Clientes (id integer primary key autoincrement not null, Nombre text not null, Cod_clie integer, fecha text not null, Trabajos text not null, precio text not null , Observaciones text not null )"):
             if q.exec():
                 print("TABLA  <Reserv_Clientes>  creada satisfactoriamente!")
 
@@ -632,7 +632,7 @@ def prepareDataBase():
                 print("TABLA  <Reserv_data>  creada satisfactoriamente!")
 
         q = QSqlQuery()
-        if q.prepare("create table if not exists  productos (id integer primary key autoincrement not null, CODIGO text not null, NOMBRE text not null, MODELO text not null )"):
+        if q.prepare("create table if not exists  productos (id integer primary key autoincrement not null, CODIGO text not null, Nombre text not null, MODELO text not null )"):
             if q.exec():
                 print("TABLA  <productos>  creada satisfactoriamente!")
         
