@@ -79,8 +79,10 @@ class Reserv(QDialog):
             nombre = re.sub(r"(\s|_)*\$\d+\s*$", "", o).strip()
             if not nombre:
                 continue
-            # "OPERACION\s+\$\d+" (el precio es opcional, por si el item no tiene)
-            patron = rf"^{re.escape(nombre)}(?:\s+\$\d+)?\s*$"
+            if not re.search(r"\$\d+\s*$", o): # si el trabajo NO tiene precio lo IGNORO.
+                continue
+            # "OPERACION\s+\$\d+" (el PRECIO es ESTRICTO)
+            patron = rf"^{re.escape(nombre)}\s+(\$\d+)\s*$"
             print("::load_DefaultData::", nombre, patron)
             trbs = self.ui.trab_listW.findItems(patron, Qt.MatchRegularExpression)#### MatchExactly, MatchRegularExpression
             if trbs:
@@ -172,7 +174,9 @@ class Reserv(QDialog):
     def trabajos_act(self, trb):
         ##self.function("adsaasd")
         #self.ui.name_txt.setText(trb.text())
-        
+        if not re.search(r"\$\d+\s*$", trb.text()):# si el trabajo NO tiene precio lo IGNORO.
+            return
+
         if trb.checkState() == Qt.Checked:
             trb.setCheckState(Qt.Unchecked)
         else:
@@ -188,6 +192,7 @@ class Reserv(QDialog):
             if trb.checkState() == Qt.Checked:
                 #self.ui.obs_txt.setText(str(precio_final))
                 precio = re.findall(r"\$(\d+)", trb.text())
+                print("Precios::", precio, precio[0], self.ui.precio_txt.text())
                 if not precio:
                     continue
                 else:
