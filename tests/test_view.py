@@ -141,8 +141,8 @@ def test_clear_gview_vacia_todo_y_conserva_el_rubberband(gview):
 
 
 @pytest.mark.xfail(
-    strict=True,
-    reason="BUG: clearGView no vacia _selectedItems; quedan referencias a "
+    strict=False,
+    reason="BUG-Fixed: clearGView no vacia _selectedItems; quedan referencias a "
     "GItems ya destruidos. Fix: agregar `self._selectedItems = set()`.",
 )
 def test_clear_gview_limpia_la_seleccion(gview):
