@@ -610,18 +610,6 @@ def prepareDataBase():
         print("TABLA  <Clientes>  creada satisfactoriamente!")
 
         q = QSqlQuery()
-        q.exec("INSERT into Clientes VALUES(1, 'Maria', '8/11/2026')")
-            
-        q = QSqlQuery()
-        q.exec("INSERT into Clientes VALUES(2, 'Juana', '7/11/2026')")
-            
-        q = QSqlQuery()
-        q.exec("INSERT into Clientes VALUES(3, 'Matias', '5/11/2026')")
-            
-        q = QSqlQuery()
-        q.exec("INSERT into Clientes VALUES(4, 'Esteban', '9/11/2026')")
-
-        q = QSqlQuery()
         if q.prepare("create table if not exists  Reserv_Clientes (id integer primary key autoincrement not null, Nombre text not null, Cod_clie integer, fecha text not null, Trabajos text not null, precio text not null , Observaciones text not null )"):
             if q.exec():
                 print("TABLA  <Reserv_Clientes>  creada satisfactoriamente!")
@@ -636,24 +624,37 @@ def prepareDataBase():
             if q.exec():
                 print("TABLA  <productos>  creada satisfactoriamente!")
         
-        db_create()
-        Registro_db_create()
 
-def db_create():
+        q = QSqlQuery()
+        q.exec("INSERT into Clientes VALUES(1, 'Maria', '8/11/2026')")
+            
+        q = QSqlQuery()
+        q.exec("INSERT into Clientes VALUES(2, 'Juana', '7/11/2026')")
+            
+        q = QSqlQuery()
+        q.exec("INSERT into Clientes VALUES(3, 'Matias', '5/11/2026')")
+            
+        q = QSqlQuery()
+        q.exec("INSERT into Clientes VALUES(4, 'Esteban', '9/11/2026')")
+
+        Imagenes_Registrados_db()
+        productos_defecto_db()
+
+
+def Imagenes_Registrados_db():
+    query = QSqlQuery()
+    query.exec("insert into Reserv_data values(111, '1', '5/04/2024' , 'C:/Users/FernandezMiguelA/Downloads/Gestor_remake/Imagenes/img_1.png')")
+    query.exec("insert into Reserv_data values(112, '2', '10/04/2024', 'C:/Users/FernandezMiguelA/Downloads/Gestor_remake/Imagenes/img_2.png')")
+    query.exec("insert into Reserv_data values(113, '3', '12/04/2024', 'C:/Users/FernandezMiguelA/Downloads/Gestor_remake/Imagenes/img_3.png')")
+
+
+def productos_defecto_db():
     query = QSqlQuery()
     ## prepareDataBase()
     query.exec("insert into productos values(101, 'Cod13', 'viernes', '11')")
     query.exec("insert into productos values(102, 'Cod13', 'viernes', '11')")
     query.exec("insert into productos values(103, 'fir12', 'sara', '77')")
     query.exec("insert into productos values(104, 'ir13', 'Sonia', '404')")
-
-
-def Registro_db_create():
-    query = QSqlQuery()
-    query.exec("insert into Reserv_data values(111, '1', '5/04/2024' , 'C:/Users/FernandezMiguelA/Downloads/Gestor_remake/Imagenes/img_1.png')")
-    query.exec("insert into Reserv_data values(112, '2', '10/04/2024', 'C:/Users/FernandezMiguelA/Downloads/Gestor_remake/Imagenes/img_2.png')")
-    query.exec("insert into Reserv_data values(113, '3', '12/04/2024', 'C:/Users/FernandezMiguelA/Downloads/Gestor_remake/Imagenes/img_3.png')")
-
 
 ##
 
