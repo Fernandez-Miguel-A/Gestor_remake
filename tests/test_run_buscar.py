@@ -53,7 +53,7 @@ def test_estado_inicial(buscar):
 
 
 def test_el_boton_buscar_ejecuta_la_busqueda(buscar, datos):
-    buscar.ui.tipodecelda_cmb.setCurrentText("NOMBRE")
+    buscar.ui.tipodecelda_cmb.setCurrentText("Nombre")
     buscar.ui.buscar_txt.setText("juan")
     buscar.ui.buscar_btn.click()
     assert _col(buscar, 1) == ["Juan"]
@@ -61,42 +61,42 @@ def test_el_boton_buscar_ejecuta_la_busqueda(buscar, datos):
 
 # --------------------------------- buscar --------------------------------- #
 def test_busca_por_subcadena_ignorando_mayusculas(buscar, datos):
-    _buscar(buscar, "NOMBRE", "mar")
+    _buscar(buscar, "Nombre", "mar")
     assert _col(buscar, 1) == ["Maria", "Marta"]
 
 
 def test_resultado_completo_de_la_fila(buscar, datos):
-    _buscar(buscar, "NOMBRE", "Juan")
+    _buscar(buscar, "Nombre", "Juan")
     fila = [buscar.ui.tableWidget.item(0, c).text() for c in range(7)]
     assert fila == ["3", "Juan", "3", "9/11/2026", "BARBA", "$0", ""]
 
 
 def test_hay_resultados_pone_el_campo_en_verde(buscar, datos):
-    _buscar(buscar, "NOMBRE", "mar")
+    _buscar(buscar, "Nombre", "mar")
     assert buscar.ui.buscar_txt.styleSheet() == VERDE
 
 
 def test_sin_resultados_deja_tabla_vacia_y_campo_rojo(buscar, datos):
-    _buscar(buscar, "NOMBRE", "zzz")
+    _buscar(buscar, "Nombre", "zzz")
     assert buscar.rowCount() == 0
     assert buscar.ui.buscar_txt.styleSheet() == ROJO
 
 
 def test_texto_vacio_o_en_blanco_no_busca(buscar, datos):
-    _buscar(buscar, "NOMBRE", "   ")
+    _buscar(buscar, "Nombre", "   ")
     assert buscar.rowCount() == 0
     assert buscar.ui.buscar_txt.styleSheet() == ROJO
 
 
 def test_cada_busqueda_reemplaza_los_resultados_anteriores(buscar, datos):
-    _buscar(buscar, "NOMBRE", "mar")
-    _buscar(buscar, "NOMBRE", "lucia")
+    _buscar(buscar, "Nombre", "mar")
+    _buscar(buscar, "Nombre", "lucia")
     assert _col(buscar, 1) == ["Lucia"]
 
 
 def test_un_fallo_tras_un_acierto_vuelve_a_rojo(buscar, datos):
-    _buscar(buscar, "NOMBRE", "mar")
-    _buscar(buscar, "NOMBRE", "zzz")
+    _buscar(buscar, "Nombre", "mar")
+    _buscar(buscar, "Nombre", "zzz")
     assert buscar.ui.buscar_txt.styleSheet() == ROJO
     assert buscar.rowCount() == 0
 
@@ -108,7 +108,7 @@ def test_un_fallo_tras_un_acierto_vuelve_a_rojo(buscar, datos):
         ("Cod_clie", "1", ["Maria", "Lucia"]),
         ("Trabajos", "corte", ["Maria", "Lucia"]),
         ("Observaciones", "alerg", ["Marta"]),
-        ("precio", "5000", ["Marta"]),
+        ("Precio", "5000", ["Marta"]),
     ],
 )
 def test_busca_en_la_columna_elegida(buscar, datos, campo, texto, esperados):
@@ -117,7 +117,7 @@ def test_busca_en_la_columna_elegida(buscar, datos, campo, texto, esperados):
 
 
 def test_el_texto_se_recorta_antes_de_buscar(buscar, datos):
-    _buscar(buscar, "NOMBRE", "  juan  ")
+    _buscar(buscar, "Nombre", "  juan  ")
     assert _col(buscar, 1) == ["Juan"]
 
 
@@ -130,7 +130,7 @@ def test_el_texto_se_recorta_antes_de_buscar(buscar, datos):
 )
 @pytest.mark.parametrize("texto", ["(", "[ab", "*"])
 def test_caracteres_especiales_de_regex_no_deben_romper_la_busqueda(buscar, datos, texto):
-    _buscar(buscar, "NOMBRE", texto)
+    _buscar(buscar, "Nombre", texto)
 
 
 @pytest.mark.xfail(
@@ -142,11 +142,11 @@ def test_buscar_un_precio_con_signo_pesos(buscar, datos):
     _buscar(buscar, "precio", "$5000")
     assert _col(buscar, 1) == ["Marta"]
 
-
+#### BUG-Fixed
 def test_el_punto_se_interpreta_como_comodin(buscar, datos):
     """Comportamiento actual (por usar regex sin escapar): 'M.RIA' encuentra 'Maria'."""
-    _buscar(buscar, "NOMBRE", "M.RIA")
-    assert _col(buscar, 1) == ["Maria"]
+    _buscar(buscar, "Nombre", "M.RIA")
+    assert _col(buscar, 1) != ["Maria"]
 
 
 # ------------------------- helpers de la tabla ---------------------------- #
@@ -165,9 +165,9 @@ def test_clear_table_elimina_todas_las_filas(buscar):
     assert buscar.rowCount() == 0
 
 
-def test_find_id_from_row_devuelve_el_id_como_texto(buscar):
+def test_find_id_from_row_devuelve_el_id_como_int(buscar):
     buscar.NewRow_Table_Widget([42, "Ana", 2, "f", "t", "p", "o"])
-    assert buscar.findId_fromRow(0) == "42"
+    assert buscar.findId_fromRow(0) == 42
 
 
 # ------------------------- interaccion con la ventana padre --------------- #
@@ -182,7 +182,7 @@ def test_doble_click_selecciona_el_id_en_la_ventana_padre(buscar):
     buscar.setTableParent(p)
     buscar.NewRow_Table_Widget([7, "Ana", 2, "f", "t", "p", "o"])
     buscar.ui.tableWidget.cellDoubleClicked.emit(0, 1)
-    assert p.seleccionados == ["7"]
+    assert p.seleccionados == [7]
 
 
 def test_click_sin_padre_muestra_aviso_y_no_falla(buscar, modal_guard):
@@ -199,7 +199,7 @@ def test_pre_clicked_con_fila_seleccionada_equivale_a_doble_click(buscar):
     buscar.NewRow_Table_Widget([8, "Bea", 3, "f", "t", "p", "o"])
     buscar.ui.tableWidget.selectRow(1)
     buscar.pre_clickedTW()
-    assert p.seleccionados == ["8"]
+    assert p.seleccionados == [8]
 
 
 def test_pre_clicked_sin_seleccion_no_hace_nada(buscar):

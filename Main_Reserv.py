@@ -606,7 +606,7 @@ def prepareDataBase():
 
     if db.open():
         q = QSqlQuery()
-        q.exec("create table if not exists  Clientes (Cod_clie INTEGER primary key autoincrement not null, nombre TEXT not null, fecha TEXT not null)")
+        q.exec("create table if not exists  Clientes (Cod_clie INTEGER primary key autoincrement not null, Nombre TEXT not null, fecha TEXT not null)")
         print("TABLA  <Clientes>  creada satisfactoriamente!")
 
         q = QSqlQuery()
