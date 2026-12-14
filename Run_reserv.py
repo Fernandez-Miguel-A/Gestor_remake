@@ -88,6 +88,8 @@ class Reserv(QDialog):
             if trbs:
                 trb = trbs[0]
                 trb.setCheckState(Qt.Checked)
+            else:
+                QMessageBox.information(None, "Informacion", f"Parece que en esta reservacion hay trabajos que NO admite esta aplicacion.\n vease: {nombre}")
 
         if self.arg2_tipe == self.DEL:
             self.ui.trab_listW.setEnabled(False)#4
