@@ -73,8 +73,16 @@ class Reserv(QDialog):
             self.ui.precio_txt.setEnabled(False)#5
             self.ui.obs_txt.setEnabled(False)#6
 
+
         for o in self.arg[4].split("|"):
-            trbs = self.ui.trab_listW.findItems(o, Qt.MatchExactly)
+            print(":: ::", o)
+            nombre = re.sub(r"(\s|_)*\$\d+\s*$", "", o).strip()
+            if not nombre:
+                continue
+            # "OPERACION\s+\$\d+" (el precio es opcional, por si el item no tiene)
+            patron = rf"^{re.escape(nombre)}(?:\s+\$\d+)?\s*$"
+            print("::load_DefaultData::", nombre, patron)
+            trbs = self.ui.trab_listW.findItems(patron, Qt.MatchRegularExpression)#### MatchExactly, MatchRegularExpression
             if trbs:
                 trb = trbs[0]
                 trb.setCheckState(Qt.Checked)
