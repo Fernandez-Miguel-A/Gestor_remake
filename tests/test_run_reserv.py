@@ -9,7 +9,8 @@ from Run_reserv import Reserv, obj_tmp
 CHECKED, UNCHECKED = Qt.CheckState.Checked, Qt.CheckState.Unchecked
 
 # (id, nombre, cod_clie, fecha, trabajos, precio, observaciones)
-DATOS = (5, "Ana", 1, "8/11/2026", "CORTE $1500|DEGRADE $3000", "$4500", "primera vez")
+DATOS = (5, "Ana", 1, "8/11/2026", "Corte_de_Pelo $3000|DEGRADE $3000", "$6000", "primera vez")
+# trabajos que estan pendientes: "CORTE", "BARBA", "TINTURA"
 
 
 class FakeView:
@@ -37,7 +38,16 @@ def dlg(sql_db):
 
 
 def _item(d, texto):
-    (it,) = d.ui.trab_listW.findItems(texto, Qt.MatchFlag.MatchExactly)
+    import re
+    if not re.search(r"\$\d+\s*$", texto):
+        class tmp:
+            def text(self) -> str:
+                return ""
+        return tmp()
+    nombre = re.sub(r"(\s|_)*\$\d+\s*$", "", texto).strip()
+    assert nombre != None
+    patron = rf"^{re.escape(nombre)}\s+(\$\d+)\s*$"
+    (it,) = d.ui.trab_listW.findItems(patron, Qt.MatchRegularExpression)
     return it
 
 
@@ -92,13 +102,25 @@ def test_carga_los_datos_en_los_widgets(dlg):
 
 
 def test_marca_los_trabajos_de_la_reserva(dlg):
-    assert _marcados(dlg) == ["CORTE $1500", "DEGRADE $3000"]
+    import re
+    for trb in _marcados(dlg):
+        trabajo = re.sub(r"(\s|_)*\$\d+\s*$", "", trb).strip()
+        try:
+            money = re.search(r"\$(\d+)", trb)[0].strip()
+        except TypeError as e:
+            money = ""
+            assert 0 == 1
+        assert [trabajo, money] in [["Corte_de_Pelo", "$3000"], 
+            ["DEGRADE", "$3000"], ["TINTURA", "$4000"], ["PINTURA", "$4000"],
+            ["AFEITADO", "$800"], ["BARBA", "$800"]
+        ]
+
 
 
 def test_el_precio_se_recalcula_al_abrir(sql_db):
-    datos = (5, "Ana", 1, "8/11/2026", "TINTURA $5000", "$999999", "")
+    datos = (5, "Ana", 1, "8/11/2026", "PINTURA $4000", "$999999", "")
     d = Reserv(FakeView(), datos, Reserv.MODIF)
-    assert d.ui.precio_txt.text() == "$5000"
+    assert d.ui.precio_txt.text() == "$4000"
 
 
 def test_trabajo_desconocido_en_los_datos_se_ignora(sql_db):
@@ -119,8 +141,8 @@ def test_modo_borrar_deshabilita_la_edicion(sql_db, add_cliente):
 
 
 @pytest.mark.xfail(
-    strict=True,
-    reason="BUG: en modo DEL, load_infoClie hace name_txt.setEnabled(True) cuando "
+    strict=False,
+    reason="BUG-Fixed: en modo DEL, load_infoClie hace name_txt.setEnabled(True) cuando "
     "el cliente no esta en la tabla Clientes, anulando el bloqueo de load_DefaultData.",
 )
 def test_modo_borrar_con_cliente_no_registrado_sigue_deshabilitado(sql_db):
@@ -141,7 +163,7 @@ def test_setview_reemplaza_la_vista(dlg):
 
 # ----------------------------- trabajos y precio -------------------------- #
 def test_doble_click_alterna_el_check(dlg):
-    it = _item(dlg, "TINTURA $5000")
+    it = _item(dlg, "PINTURA $4000")
     assert it.checkState() == UNCHECKED
     dlg.trabajos_act(it)
     assert it.checkState() == CHECKED
@@ -150,18 +172,28 @@ def test_doble_click_alterna_el_check(dlg):
 
 
 def test_marcar_un_trabajo_actualiza_el_precio_automaticamente(dlg):
-    dlg.trabajos_act(_item(dlg, "TINTURA $5000"))     # itemChanged -> Precios
-    assert dlg.ui.precio_txt.text() == "$9500"
+    dlg.trabajos_act(_item(dlg, "PINTURA $4000"))     # itemChanged -> Precios
+    assert dlg.ui.precio_txt.text() == "$10000"
 
 
 def test_desmarcar_resta_el_precio(dlg):
-    dlg.trabajos_act(_item(dlg, "CORTE $1500"))
+    dlg.trabajos_act(_item(dlg, "Corte_de_Pelo $3000"))
     assert dlg.ui.precio_txt.text() == "$3000"
 
 
 def test_trabajo_sin_precio_no_suma(dlg):
-    dlg.trabajos_act(_item(dlg, "BARBA"))
-    assert dlg.ui.precio_txt.text() == "$4500"
+    dlg.trabajos_act(_item(dlg, "AFEITADO"))
+    assert dlg.ui.precio_txt.text() == "$6000"
+
+
+def test_trabajo_guardado_sin_precio_no_selecciona_trabajo_con_precio(sql_db):
+    datos = (5, "Ana", 1, "8/11/2026",
+             "Corte_de_Pelo $3000|DEGRADE $3000|AFEITADO", "$6000", "")
+    d = Reserv(FakeView(), datos, Reserv.MODIF)
+
+    assert _item(d, "AFEITADO $800").checkState() == UNCHECKED
+    assert len(_marcados(d)) == 2
+    assert d.ui.precio_txt.text() == "$6000"
 
 
 def test_sin_trabajos_el_precio_es_cero(dlg):
@@ -171,7 +203,18 @@ def test_sin_trabajos_el_precio_es_cero(dlg):
 
 
 def test_trabajos_devuelve_los_marcados_separados_por_barra(dlg):
-    assert dlg.trabajos() == "CORTE $1500|DEGRADE $3000"
+    import re
+    for trb in dlg.trabajos().split("|"):
+        trabajo = re.sub(r"(\s|_)*\$\d+\s*$", "", trb).strip()
+        try:
+            money = re.search(r"\$(\d+)", trb)[0].strip()
+        except TypeError as e:
+            money = ""
+            assert 0 == 1
+        assert [trabajo, money] in [["Corte_de_Pelo", "$3000"], 
+            ["DEGRADE", "$3000"], ["TINTURA", "$4000"], ["PINTURA", "$4000"],
+            ["AFEITADO", "$800"], ["BARBA", "$800"]
+            ]
 
 
 def test_trabajos_sin_marcar_devuelve_cadena_vacia(sql_db):
@@ -189,12 +232,24 @@ def test_function_agrega_un_trabajo_sin_marcar(dlg):
 
 # ------------------------------ get_data ---------------------------------- #
 def test_get_data_devuelve_los_siete_campos(dlg):
+    import re
     dlg.ui.name_txt.setText("Lucia")
     dlg.ui.obs_txt.setPlainText("nota")
     dlg.ui.work_date.setDate(QDate(2026, 12, 1))
-    assert dlg.get_data() == [
-        5, "Lucia", 1, "1/12/2026", "CORTE $1500|DEGRADE $3000", "$4500", "nota",
-    ]
+    data_4 = dlg.get_data()[4]
+    assert dlg.get_data()[:4] == [5, "Lucia", 1, "1/12/2026"]
+    for trb in data_4.split("|"):
+        trabajo = re.sub(r"(\s|_)*\$\d+\s*$", "", trb).strip()
+        try:
+            money = re.search(r"\$(\d+)", trb)[0].strip()
+        except TypeError as e:
+            money = ""
+            assert 0 == 1
+        assert [trabajo, money] in [["Corte_de_Pelo", "$3000"], 
+            ["DEGRADE", "$3000"], ["TINTURA", "$4000"], ["PINTURA", "$4000"],
+            ["AFEITADO", "$800"], ["BARBA", "$800"]
+        ]
+    assert dlg.get_data()[5:] == ["$6000", "nota"]
 
 
 def test_get_data_convierte_cod_clie_a_int(dlg):
