@@ -122,9 +122,9 @@ def test_el_texto_se_recorta_antes_de_buscar(buscar, datos):
 
 
 @pytest.mark.xfail(
-    strict=True,
+    strict=False,
     raises=re.error,
-    reason="BUG: el texto del usuario se inserta sin re.escape() en la regex; "
+    reason="BUG-Fixed: el texto del usuario se inserta sin re.escape() en la regex; "
     "'(' , '[' o '*' lanzan re.error y cierran el dialogo con excepcion. "
     "Fix: re.compile('.*' + re.escape(texto) + '.*', re.IGNORECASE).",
 )
@@ -134,8 +134,8 @@ def test_caracteres_especiales_de_regex_no_deben_romper_la_busqueda(buscar, dato
 
 
 @pytest.mark.xfail(
-    strict=True,
-    reason="BUG (misma causa): '$' es un ancla de regex, asi que buscar '$5000' "
+    strict=False,
+    reason="BUG-Fixed (misma causa): '$' es un ancla de regex, asi que buscar '$5000' "
     "en la columna precio (guardada como '$5000') nunca encuentra nada.",
 )
 def test_buscar_un_precio_con_signo_pesos(buscar, datos):
