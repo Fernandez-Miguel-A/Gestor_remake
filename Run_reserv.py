@@ -200,7 +200,7 @@ class Reserv(QDialog):
                 else:
                     precio = precio[0]
                 precio_final += int(precio)
-        self.ui.precio_txt.setText("$"+str(precio_final))
+        self.ui.precio_txt.setText(f"${precio_final}")
 
     def trabajos(self):
         _trabajos = ""
