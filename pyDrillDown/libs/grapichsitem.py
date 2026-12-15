@@ -68,13 +68,15 @@ class GItem(QGraphicsPixmapItem):
 #        return QPointF(self.data(1)//4, self.data(1)%4)
 
     def set_text(self, data): ## nuevo texto
+        text = f":{data[0]}: {data[1]}\n{data[3]}"
         if self.text_item:
             print("self.text_item: ", self.text_item)
-            self.scene().removeItem(self.text_item)
-        text = f":{data[0]}: {data[1]}\n{data[3]}"
-        self.text_item = QGraphicsTextItem(str(text), self)
+            ####self.scene().removeItem(self.text_item) # Pendiente de revicion
+            self.text_item.setPlainText(text)
+        else:
+            self.text_item = QGraphicsTextItem(str(text), self)
+
         self.text_item.setDefaultTextColor(QColor("#d7d6d5"))
-        #self.text_item.setPos(self.boundingRect().center() - self.text_item.boundingRect().center())
         self.text_item.setPos(self.boundingRect().topLeft()+
                          QPointF((120 - self.text_item.boundingRect().width()) / 2, 120.0))
 
