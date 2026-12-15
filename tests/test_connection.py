@@ -40,7 +40,7 @@ def test_item_cero_es_el_default_de_qt(db):
 
 
 def test_imagen_cero_es_el_logo_por_defecto(db):
-    (archivo,) = db.execute("SELECT file FROM images WHERE itemid = 0").fetchone()
+    (archivo,) = db.execute("SELECT fileName FROM images WHERE itemid = 0").fetchone()
     assert archivo == "qt-logo.png"
 
 
@@ -53,7 +53,7 @@ def test_todo_item_tiene_imagen_asociada(db):
 
 
 def test_las_imagenes_son_las_que_usa_la_vista(db):
-    archivos = {r[0] for r in db.execute("SELECT file FROM images")}
+    archivos = {r[0] for r in db.execute("SELECT fileName FROM images")}
     assert archivos == {"qt-logo.png", "qt-quick.png", "qt-creator.png", "qt-project.png"}
 
 

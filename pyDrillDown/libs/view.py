@@ -66,12 +66,12 @@ class GView(QGraphicsView):
     def set_database(self, database: sqlite3.Connection) -> None:
         self._database = database
 
-    def find_Image_fromCode(self, cod_clie: int):
-        sql = f"SELECT file FROM images WHERE itemid = {cod_clie}"
+    def find_Image_fromCode(self, cod_clie: int) -> tuple:
+        sql = f"SELECT fileName FROM images WHERE itemid = {cod_clie}"
         data = self._database.execute(sql)
         one = data.fetchone()
         if not one:
-            d = self._database.execute("SELECT file FROM images WHERE itemid = 0")
+            d = self._database.execute("SELECT fileName FROM images WHERE itemid = 0")
             one = d.fetchone()
         return one
 
@@ -123,7 +123,7 @@ class GView(QGraphicsView):
     def add_DefaultItems(self) -> None:
         rows = self._database.execute(
             """
-            SELECT items.id, images.file, items.itemtype
+            SELECT items.id, images.fileName, items.itemtype
             FROM items
             JOIN images ON images.itemid = items.imagefile
             ORDER BY items.id
@@ -156,7 +156,7 @@ class GView(QGraphicsView):
     def addGItem(self, data) -> None:
         row = self._database.execute(
             f"""
-            SELECT items.id, images.file
+            SELECT items.id, images.fileName
             FROM items
             JOIN images ON images.itemid = items.imagefile
             WHERE items.imagefile == {data[2]}
@@ -169,7 +169,7 @@ class GView(QGraphicsView):
         if not row:
             defaultImage = self._database.execute(
                 """
-                SELECT items.id, images.file
+                SELECT items.id, images.fileName
                 FROM items
                 JOIN images ON images.itemid = items.imagefile
                 WHERE items.imagefile == 0
@@ -201,9 +201,9 @@ class GView(QGraphicsView):
             #print("\n\nGItem:", item, item.getGID(), r)
             if isinstance(item, GItem) and item.getGID() == r:
                 item.set_model(datos)
-                fila = self.find_Image_fromCode(datos[2])
-                if fila:
-                    self.update_image(datos[0], fila[0])  # imagen
+                tup_filename = self.find_Image_fromCode(datos[2])
+                if tup_filename:
+                    self.update_image(datos[0], tup_filename[0])  # imagen
                 return
 
     def clearGView(self) -> None:

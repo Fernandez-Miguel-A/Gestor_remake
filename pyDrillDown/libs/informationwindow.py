@@ -40,7 +40,7 @@ class InformationWindow(QDialog):
         self.image_file_editor = QComboBox()
 
         image_rows = database.execute(
-            "SELECT itemid, file FROM images ORDER BY itemid"
+            "SELECT itemid, fileName FROM images ORDER BY itemid"
         ).fetchall()
         for image_id, filename in image_rows:
             self.image_file_editor.addItem(filename, image_id)

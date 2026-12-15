@@ -41,11 +41,11 @@ def create_connection() -> sqlite3.Connection | None:
                 (6, 2, 'Qt Quick', 'Qt Quick is a collection of techniques designed to help developers create intuitive, modern-looking, and fluid user interfaces using a CSS & JavaScript like language.'),
                 (7, 3, 'Qt Creator', 'Qt Creator is a powerful cross-platform integrated development environment (IDE), including UI design tools and on-device debugging.'),
                 (8, 4, 'Qt Project', 'The Qt Project governs the open source development of Qt, allowing anyone wanting to contribute to join the effort through a meritocratic structure of approvers and maintainers.');
-;
+
 
             CREATE TABLE images (
                 itemid INTEGER PRIMARY KEY,
-                file VARCHAR(40)
+                fileName VARCHAR(40)
             );
             INSERT INTO images VALUES
                 (0, 'qt-logo.png'),
