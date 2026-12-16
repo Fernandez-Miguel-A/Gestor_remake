@@ -74,11 +74,11 @@ fallos esperados; pytest las incluye en el resumen.
 2°Construir el script principal como "*.exe":
 - cmd-app1: `auto-py-to-exe -c librerias_pyd.json`
 
-**cargar:** Abajo de la aplicacion, en "Configuracion" ->
+**Cargar:** Abajo de la aplicacion, en "Configuracion" ->
                        "Importar JSON" -> "Convertir .py a .exe"
 
 **Verifica** que el "archivo selecionado" sea el SCRIPT de punto de extrada:
-   -sea `main.py` ó `main_window.py` ó `app.py`, etc.
+   **-sea** `main.py` ó `main_window.py` ó `app.py`, etc.
 
 - cmd-app2: 
          `librerias_pyd.bat`
