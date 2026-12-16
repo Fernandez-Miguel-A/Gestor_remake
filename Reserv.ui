@@ -232,7 +232,7 @@
     </property>
     <item>
      <property name="text">
-      <string>DEGRADE                                     $3000</string>
+      <string>DEGRADE                                      $3000</string>
      </property>
      <property name="checkState">
       <enum>Unchecked</enum>
@@ -240,7 +240,7 @@
     </item>
     <item>
      <property name="text">
-      <string>Nuevo elemento                         $0</string>
+      <string>TINTURA                                        $4000</string>
      </property>
      <property name="checkState">
       <enum>Unchecked</enum>
@@ -248,7 +248,7 @@
     </item>
     <item>
      <property name="text">
-      <string>PINTURA                                        $4000</string>
+      <string>BARBA                                           $800</string>
      </property>
      <property name="checkState">
       <enum>Unchecked</enum>
@@ -256,15 +256,7 @@
     </item>
     <item>
      <property name="text">
-      <string>AFEITADO                                      $800</string>
-     </property>
-     <property name="checkState">
-      <enum>Unchecked</enum>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>Corte_de_Pelo                              $3000</string>
+      <string>CORTE                                            $3000</string>
      </property>
      <property name="checkState">
       <enum>Unchecked</enum>
