@@ -61,3 +61,24 @@ fallos esperados; pytest las incluye en el resumen.
   archivos `.ui` de Qt Designer.
 - `pyDrillDown/`: vista grafica, elementos e imagenes.
 - `tests/`: pruebas automatizadas y fixtures compartidas.
+
+
+## Comandos para crear las librerias y luego el ejecutable :
+
+1° Construir librerias y archivos importados:
+- cmd-libs: `py -3.13 setup.py build_ext build`
+
+ **Nota:** En setup debo incluir explicitamente a todas las importaciones.
+
+
+2°Construir el script principal como "*.exe":
+- cmd-app1: `auto-py-to-exe -c librerias_pyd.json`
+
+**Cargar:** Abajo de la aplicacion, en "Configuracion" ->
+                       "Importar JSON" -> "Convertir .py a .exe"
+
+**Verifica** que el "archivo selecionado" sea el SCRIPT de punto de extrada:
+   **-sea** `main.py` ó `main_window.py` ó `app.py`, etc.
+
+- cmd-app2: 
+         `librerias_pyd.bat`
